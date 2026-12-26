@@ -2,9 +2,11 @@
 
 [中文](README.md) · [Installation](template/INSTALL.md) · [Security](SECURITY.md)
 
-An independent V7 preview for a private TypeScript Space in Meta Muse. Browse folders and albums, resume uploads, check file integrity and export backups. Requires the platform SDK, a new database and private blob storage. A fresh deployment on another account has not yet been verified.
+Muse Drive V7 runs in a private TypeScript Space in Meta Muse. Browse folders and albums, resume uploads, check file integrity and export backups. Requires the platform SDK, a new database and private blob storage.
 
-Attach the repository ZIP to a private Muse chat and ask:
+Send `https://github.com/a3974892-cmd/muse-drive` in a private Muse chat. The author tested this link on a second account without manual code changes. The native sidebar shortcut, empty database, four themes, uploads, photo previews, resumable transfers, backup and restore all worked in that test. Availability may vary by account.
+
+If Muse cannot read GitHub, attach the repository ZIP to a private chat and ask:
 
 > Review SKILL.md and template/. Create a new unpublished owner-only TypeScript Space using my instance's SDK and storage. Do not overwrite an existing Space. Pin it to my sidebar and report which checks still need manual verification.
 

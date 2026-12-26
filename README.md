@@ -4,13 +4,25 @@
 
 [English](README_EN.md) · [部署步骤](template/INSTALL.md) · [验收清单](template/TEST.md) · [备份与恢复](BACKUP.md) · [隐私与安全](SECURITY.md)
 
-**V7 预览版** · 需要支持全栈 TypeScript Space 的 Muse 账号。原实例已做目录备份恢复演练，独立新账号部署仍待验证。项目与 Meta 无隶属关系。
+**V7 · MIT** · 需要支持全栈 TypeScript Space 的 Muse 账号。项目与 Meta 无隶属关系。
+
+## 快速安装
+
+在 Muse 私人对话中发送仓库链接：
+
+```text
+https://github.com/a3974892-cmd/muse-drive
+```
+
+如果 Muse 只介绍项目，补一句：「请检查 SKILL.md，按 template/ 源码新建仅我可用的私人网盘，放到侧栏。不要发布或覆盖已有 Space。」
+
+**换账号实测**：作者在另一个 Muse 账号只发送了链接，无需手动改代码。新网盘有独立空数据库和原生侧栏入口。四套界面、文件上传与照片预览、分片上传与断点续传、备份与恢复均通过该次测试。不同账号的可用能力可能有差异。
 
 ![四套界面设计样稿：晴空极简、艺廊留白、雾森卡片、专业文件库](assets/themes.jpg)
 
 *界面设计样稿，含 [Unsplash 示例照片](assets/credits.md)。部署后从空库开始。*
 
-## 在 Muse 里使用
+## 无法读取 GitHub 时
 
 下载本仓库源码 ZIP，在私人对话中附上源码包，发送：
 
