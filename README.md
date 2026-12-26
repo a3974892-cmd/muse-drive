@@ -35,4 +35,6 @@
 
 应用源码在 [`template/`](template/README.md)。[环境与依赖](template/DEPENDENCIES.md) · [数据库迁移](template/MIGRATION.md) · [源码导出记录](template/EXPORT_REPORT.md) · [版本说明](CHANGELOG.md)。平台 SDK 由新实例提供，不随仓库分发。
 
-本仓库暂未指定开源许可证。对外再分发或改作前请确认授权及第三方条款。
+## 许可证
+
+本项目原创代码和文档采用 [MIT 许可证](LICENSE)。使用或分发时请保留版权与许可声明。第三方依赖、平台 SDK 和示例照片适用各自的许可条款。
