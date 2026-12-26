@@ -1,0 +1,8 @@
+{
+  "description": "A private personal cloud drive inside Muse for uploading, previewing, and downloading the owner's files.",
+  "entry": "client/dist/index.html",
+  "name": "muse-drive",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "muse-drive"
+}

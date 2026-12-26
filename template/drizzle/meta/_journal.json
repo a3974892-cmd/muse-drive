@@ -1,0 +1,69 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798264228715,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798264228715,
+      "tag": "0002_cloud_drive_files",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798265054938,
+      "tag": "0003_verification_status_and_test_mode",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798265922375,
+      "tag": "0004_chunked_upload_tasks",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798267606897,
+      "tag": "0005_folders_favorites_trash",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798268356832,
+      "tag": "0006_photo_thumbnails",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798271757685,
+      "tag": "0007_sprite_sheets",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798273496473,
+      "tag": "0008_v6_albums_captured_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1798275493377,
+      "tag": "0009_backup_restore_tasks",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+/* 我的云盘 v9 外观系统：四套模板 × 白天/黑夜，同一套组件与数据，
+   只靠主题变量、排版与控件样式区分（颜色/尺寸按主人样稿）。
+   模板与模式由根节点的 data-template / data-mode 决定；照片本身
+   不加滤镜，沉浸看图始终深色衬底。 */
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+}
+
+:root {
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@layer base {
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    background: var(--bg, #ffffff);
+    color: var(--text, #15243b);
+  }
+
+  /* Phone tap targets: at least 36px tall (primary rows 44px+). */
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* ---------- template tokens (light) ---------- */
+.yd-root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --panel: #f4f7fc;
+  --text: #15243b;
+  --dim: #55677f;
+  --border: #e5eaf2;
+  --accent: #175fe4;
+  --accent-hover: #0f4fc4;
+  --on-accent: #ffffff;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --ok: #067647;
+  --warn: #b54708;
+  --err: #b42318;
+  --radius: 9px;
+  --tile-radius: 6px;
+  --row-h: 52px;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--bg));
+  --hover: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  --panel-2: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --text-2: color-mix(in srgb, var(--text) 80%, var(--bg));
+  --dim-2: color-mix(in srgb, var(--dim) 68%, var(--bg));
+  --border-strong: color-mix(in srgb, var(--text) 24%, var(--bg));
+  --ring: color-mix(in srgb, var(--accent) 38%, var(--bg));
+  --ink: var(--text);
+  --on-ink: var(--bg);
+  --bg-95: color-mix(in srgb, var(--bg) 94%, transparent);
+  --ok-bg: color-mix(in srgb, var(--ok) 9%, var(--bg));
+  --ok-border: color-mix(in srgb, var(--ok) 32%, var(--bg));
+  --warn-bg: color-mix(in srgb, var(--warn) 10%, var(--bg));
+  --warn-border: color-mix(in srgb, var(--warn) 34%, var(--bg));
+  --err-bg: color-mix(in srgb, var(--err) 8%, var(--bg));
+  --err-border: color-mix(in srgb, var(--err) 32%, var(--bg));
+  --chip-pdf-bg: #fef3f2; --chip-pdf-fg: #b42318;
+  --chip-word-bg: #eff4ff; --chip-word-fg: #175cd3;
+  --chip-excel-bg: #ecfdf3; --chip-excel-fg: #067647;
+  --chip-ppt-bg: #fff6ed; --chip-ppt-fg: #b54708;
+  --chip-folder-bg: #fffaeb; --chip-folder-fg: #b54708;
+  --chip-archive-bg: #fef9c3; --chip-archive-fg: #854d0e;
+  --chip-video-bg: #f3e8ff; --chip-video-fg: #7e22ce;
+  --chip-audio-bg: #fce7f3; --chip-audio-fg: #be185d;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.yd-root[data-template="gallery"] {
+  --bg: #faf7f1;
+  --surface: #fffdf9;
+  --panel: #f2ede5;
+  --text: #32291f;
+  --dim: #6f5d4f;
+  --border: #ded6ca;
+  --accent: #a04628;
+  --accent-hover: #873a20;
+  --radius: 3px;
+  --tile-radius: 1px;
+  --row-h: 58px;
+}
+
+.yd-root[data-template="mist"] {
+  --bg: #edf4ef;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --text: #183f36;
+  --dim: #47685c;
+  --border: #d7e6df;
+  --accent: #06745a;
+  --accent-hover: #055f4a;
+  --radius: 24px;
+  --tile-radius: 10px;
+  --row-h: 56px;
+}
+
+.yd-root[data-template="pro"] {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --panel: #ebeef6;
+  --text: #1d2438;
+  --dim: #525a70;
+  --border: #dce0eb;
+  --accent: #5145cd;
+  --accent-hover: #4136b3;
+  --radius: 5px;
+  --tile-radius: 2px;
+  --row-h: 44px;
+}
+
+/* ---------- template tokens (dark) ---------- */
+.yd-root[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #111925;
+  --surface: #1c293b;
+  --panel: #1c293b;
+  --text: #ecf3ff;
+  --dim: #a9bad1;
+  --border: #2b394d;
+  --accent: #89baff;
+  --accent-hover: #a8ccff;
+  --on-accent: #0b1524;
+  --danger: #ff9d8f;
+  --on-danger: #2b0d0a;
+  --ok: #6ce9a6;
+  --warn: #fec84b;
+  --err: #ff9d8f;
+  --chip-pdf-bg: #3a1d1a; --chip-pdf-fg: #ff9d8f;
+  --chip-word-bg: #1b2a4a; --chip-word-fg: #a8ccff;
+  --chip-excel-bg: #123528; --chip-excel-fg: #6ce9a6;
+  --chip-ppt-bg: #3a2a14; --chip-ppt-fg: #fec84b;
+  --chip-folder-bg: #3a2f14; --chip-folder-fg: #fec84b;
+  --chip-archive-bg: #3a3410; --chip-archive-fg: #fde68a;
+  --chip-video-bg: #2e1a47; --chip-video-fg: #d8b4fe;
+  --chip-audio-bg: #471a30; --chip-audio-fg: #f9a8d4;
+}
+
+.yd-root[data-template="gallery"][data-mode="dark"] {
+  --bg: #211d1b;
+  --surface: #302925;
+  --panel: #302925;
+  --text: #fff5e7;
+  --dim: #cab9aa;
+  --border: #453a33;
+  --accent: #ffa57e;
+  --accent-hover: #ffbd9c;
+  --on-accent: #2a1408;
+}
+
+.yd-root[data-template="mist"][data-mode="dark"] {
+  --bg: #0d211d;
+  --surface: #18342d;
+  --panel: #18342d;
+  --text: #effff7;
+  --dim: #adc9bc;
+  --border: #2a483e;
+  --accent: #77e0bb;
+  --accent-hover: #97eccb;
+  --on-accent: #06231b;
+}
+
+.yd-root[data-template="pro"][data-mode="dark"] {
+  --bg: #10121b;
+  --surface: #1d2030;
+  --panel: #1d2030;
+  --text: #eeeefa;
+  --dim: #adb4ce;
+  --border: #303449;
+  --accent: #b5acff;
+  --accent-hover: #c9c2ff;
+  --on-accent: #171233;
+}
+
+/* ---------- shared control shapes ---------- */
+.yd-root :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.yd-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.yd-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 13px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.yd-seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgb(16 37 66 / 0.14);
+}
+.yd-root[data-mode="dark"] .yd-seg button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+}
+
+/* ---------- navigation variants ---------- */
+.yd-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.yd-nav button:hover { background: var(--hover); }
+.yd-nav button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.yd-nav sup {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* 艺廊留白：下划线导航、无图标、衬线日期 */
+.yd-root[data-template="gallery"] .yd-nav { gap: 14px; }
+.yd-root[data-template="gallery"] .yd-nav button {
+  padding: 0 5px;
+  min-height: 44px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+.yd-root[data-template="gallery"] .yd-nav button:hover { background: none; }
+.yd-root[data-template="gallery"] .yd-nav button[aria-pressed="true"] {
+  background: none;
+  border-bottom-color: currentColor;
+}
+.yd-root[data-template="gallery"] .yd-nav button svg { display: none; }
+.yd-root[data-template="gallery"] .yd-brand,
+.yd-root[data-template="gallery"] .yd-date-title {
+  font-family: Georgia, "Songti SC", "SimSun", serif;
+  letter-spacing: 0.06em;
+}
+.yd-root[data-template="gallery"] .yd-date {
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+}
+.yd-root[data-template="gallery"] .yd-date-title { font-size: 22px; }
+
+/* 雾森卡片：胶囊导航、圆角分组面板、日期胶囊 */
+.yd-root[data-template="mist"] .yd-nav {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+}
+.yd-root[data-template="mist"] .yd-nav button { border-radius: 24px; }
+.yd-root[data-template="mist"] .yd-nav button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.yd-root[data-template="mist"] .yd-filearea {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 14px 14px;
+}
+.yd-root[data-template="mist"] .yd-date-count {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 14px;
+  padding: 3px 10px;
+}
+
+/* 专业文件库：盒式导航、日期条、数字等宽、紧凑工具栏 */
+.yd-root[data-template="pro"] .yd-nav {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px;
+  width: fit-content;
+  max-width: 100%;
+}
+.yd-root[data-template="pro"] .yd-nav button {
+  min-height: 32px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+.yd-root[data-template="pro"] .yd-nav button[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(16 37 66 / 0.12);
+}
+.yd-root[data-mode="dark"][data-template="pro"] .yd-nav button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+}
+.yd-root[data-template="pro"] .yd-date {
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  padding: 6px 10px;
+  margin-top: 10px;
+}
+.yd-root[data-template="pro"] .yd-date-title,
+.yd-root[data-template="pro"] .yd-num {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+}
+.yd-root[data-template="pro"] .yd-date-title { font-size: 13px; font-weight: 600; }
+
+/* File rows follow the template row height; phones keep a 44px+
+   minimum hit area even in the compact template. */
+.yd-row { min-height: var(--row-h); }
+@media (max-width: 767px) {
+  .yd-row { min-height: max(var(--row-h), 52px); }
+  .yd-root[data-template="gallery"] .yd-nav { gap: 6px; }
+  .yd-root[data-template="mist"] .yd-filearea { padding: 2px 9px 10px; }
+  .yd-root[data-template="gallery"] .yd-date-title { font-size: 18px; }
+}
+
+/* Photo tiles: template corner radius, never a per-photo card. */
+.yd-tile { border-radius: var(--tile-radius); }
+
+/* Thumbnail tiles fade in briefly once decoded; the fixed-size
+   placeholder behind them keeps layout stable while loading. */
+.yd-thumb-img {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.yd-thumb-img[data-loaded="true"] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .yd-thumb-img { opacity: 1; transition: none; }
+}
+
+/* Immersive viewer chrome fades when idle; focus/pointer restores. */
+.yd-viewer-chrome { transition: opacity 0.35s ease; }
+.yd-viewer-chrome[data-idle="true"] { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .yd-viewer-chrome { transition: none; }
+}
+
+/* ---------- V6 formal polish ---------- */
+/* 18px refined checkbox visual inside a 36px hit area. */
+.yd-check {
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  margin: -9px -6px;
+  flex-shrink: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.yd-check::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.yd-check::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 140ms ease;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  background: var(--on-accent);
+}
+.yd-check:checked::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.yd-check:checked::after { transform: scale(1); }
+.yd-check:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -6px;
+  border-radius: 8px;
+}
+
+/* Subtle 150–200ms control transitions; pressed feedback without
+   layout shift; disabled stays visibly inert. */
+.yd-root button,
+.yd-root summary,
+.yd-root select {
+  transition: background-color 160ms ease, color 160ms ease,
+    border-color 160ms ease, opacity 160ms ease, transform 160ms ease;
+}
+.yd-root button:active:not(:disabled) { transform: translateY(1px); }
+.yd-root button:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .yd-root button,
+  .yd-root summary,
+  .yd-root select,
+  .yd-check,
+  .yd-check::after { transition: none; }
+  .yd-root button:active:not(:disabled) { transform: none; }
+}
+
+/* Album cover cards follow template radius; photos unfiltered. */
+.yd-album-cover { border-radius: var(--tile-radius); }

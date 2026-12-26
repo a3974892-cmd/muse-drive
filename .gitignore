@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.space-build*/
+*.tsbuildinfo
+.env*
+*.db*
+*.sqlite*
+*.zip
+*.log
+blobs/
+audits/
+backups/
+manifest.json
+bun.lock*
+.DS_Store
